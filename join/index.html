@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a team on Teamhelm</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #1d1d1f;
+    --quiet: #6e6e73;
+    --card: #ffffff;
+    --ground: #f5f5f7;
+    --line: #d2d2d7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f5f5f7; --quiet: #a1a1a6;
+      --card: #1c1c1e; --ground: #000000; --line: #38383a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px;
+    background: var(--ground); color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center;
+  }
+  main { width: 100%; max-width: 32rem; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  p { margin: 0 0 16px; }
+  .quiet { color: var(--quiet); font-size: 0.95rem; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px; margin: 0 0 20px;
+  }
+  .code {
+    font: 700 2rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.08em; word-break: break-all; margin: 4px 0 0;
+  }
+  .label { font-size: 0.8rem; text-transform: uppercase;
+           letter-spacing: 0.08em; color: var(--quiet); margin: 0; }
+  ol { margin: 0; padding-left: 1.3rem; }
+  li { margin-bottom: 10px; }
+  a { color: inherit; }
+  .button {
+    display: block; text-align: center; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 16px; margin-top: 8px; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>You have been invited to a team</h1>
+
+  <div class="card">
+    <p class="label">Your invite code</p>
+    <p class="code" id="code">checking the link</p>
+  </div>
+
+  <p>If you already have Teamhelm on this phone, open it and choose
+     <strong>Join a team</strong>, then enter the code above.</p>
+
+  <div class="card">
+    <p class="label">If you do not have it yet</p>
+    <ol>
+      <li>Install <strong>TestFlight</strong> from the App Store.
+        <a class="button" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a>
+      </li>
+      <li>Install the Teamhelm beta.
+        <a class="button" href="https://testflight.apple.com/join/rncfKRY3">Install Teamhelm</a>
+      </li>
+      <li>Open Teamhelm, choose <strong>Join a team</strong>, and enter the code above.</li>
+    </ol>
+  </div>
+
+  <p class="quiet">A code can be used once and stops working after that.
+     If it will not take, ask whoever invited you for a new one.</p>
+</main>
+<script>
+  // The code is shown rather than acted on: this page never joins anybody
+  // to anything, it only carries the code across to a phone that can.
+  var asked = new URLSearchParams(location.search).get('c') || '';
+  var clean = asked.trim().slice(0, 64);
+  var where = document.getElementById('code');
+  if (clean) {
+    where.textContent = clean;          // textContent, never innerHTML
+  } else {
+    where.textContent = 'none on this link';
+    where.style.fontSize = '1.1rem';
+  }
+</script>
+</body>
+</html>
