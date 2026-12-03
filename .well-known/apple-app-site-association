@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4FBS2P566J.com.kilolima.team-scheduling"],
+        "components": [
+          { "/": "/join" },
+          { "/": "/join/" }
+        ]
+      }
+    ]
+  }
+}
